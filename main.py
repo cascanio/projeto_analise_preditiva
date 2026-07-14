@@ -19,7 +19,7 @@ def main():
     # 2. Gera e salva os 3 gráficos analíticos (distribuicao_falha.png, histograma_torque.png, correlacao.png)
     gerar_graficos_eda(df, coluna_histograma='velocidade_rotacao_rpm')
 
-    # 3. Cria e salva o arquivo resultados/analise_eda.md automaticamente com as justificativas do edital
+    # 3. Cria e salva o arquivo resultados/analise_eda.md automaticamente com as justificativas
     salvar_relatorio_markdown(df)
     
     print("\n[SUCESSO] Fase 1 finalizada. Relatório e gráficos salvos na pasta 'resultados/'.")

@@ -12,7 +12,7 @@ def mostrar_resumo_dados(df: pd.DataFrame) -> None:
     print("="*50)
     
     print("\n DIMENSÕES DO DATASET")
-    # COMENTÁRIO EXIGIDO: O atributo .shape informa o número de linhas e colunas.
+    # O atributo .shape informa o número de linhas e colunas.
     print(f"Número de Linhas: {df.shape[0]}")
     print(f"Número de Colunas: {df.shape[1]}")
     
@@ -20,14 +20,14 @@ def mostrar_resumo_dados(df: pd.DataFrame) -> None:
     print(df.dtypes)
     
     print("\n CONTAGEM DA VARIÁVEL ALVO (FALHA MÁQUINA)")
-    # Adicionada a contagem explícita exigida pelo edital para provar o desbalanceamento
+    # Adicionada a contagem para provar o desbalanceamento
     if 'falha_maquina' in df.columns:
         print(df['falha_maquina'].value_counts())
     else:
         print("[AVISO] Coluna 'falha_maquina' não encontrada no DataFrame.")
     
     print("\n RESUMO ESTATÍSTICO DESCRITIVO")
-    # COMENTÁRIO EXIGIDO: O método .describe() revela estatísticas descritivas cruciais:
+    #  O método .describe() revela estatísticas descritivas cruciais:
     # média, desvio padrão, valores mínimos, valores máximos e os quartis (25%, 50%, 75%).
     print(df.describe())
     print("\n" + "="*50)
@@ -94,7 +94,7 @@ def gerar_graficos_eda(df: pd.DataFrame, coluna_histograma: str = 'velocidade_ro
     # Duas variáveis podem apresentar alta correlação sem que uma seja a causa da outra.
     plt.figure(figsize=(10, 8))
     
-    # Conforme regra do edital, foram removidos os motivos conhecidos de falha
+    # Foram removidos os motivos conhecidos de falha
     colunas_remover = ['falha_twf', 'falha_hdf', 'falha_pwf', 'falha_osf', 'falha_rnf']
     
     # Filtra colunas numéricas que não estejam na lista de exclusão
@@ -119,7 +119,7 @@ def gerar_graficos_eda(df: pd.DataFrame, coluna_histograma: str = 'velocidade_ro
 
 def salvar_relatorio_markdown(df: pd.DataFrame) -> None:
     """
-    Gera e salva o relatório analítico exigido pelo edital em 'resultados/analise_eda.md'.
+    Gera e salva o relatório analítico em 'resultados/analise_eda.md'.
     """
     # Garante que a pasta resultados exista
     os.makedirs("resultados", exist_ok=True)
@@ -129,7 +129,7 @@ def salvar_relatorio_markdown(df: pd.DataFrame) -> None:
     if 'falha_maquina' in df.columns:
         contagem_alvo = df['falha_maquina'].value_counts().to_string()
 
-    # Conteúdo do documento no formato Markdown conforme exigido pelo edital
+    # Conteúdo do documento no formato Markdown
     conteudo_md = f"""# Fase 1: Relatório de Análise Exploratória (EDA)
 
     ## 1. Análise Estatística Descritiva e Padrões Numéricos
